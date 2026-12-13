@@ -32,13 +32,14 @@ Buttons whose links weren't known yet are left out for now. Add them when you ha
 
 To add a button, copy an existing one next to where it belongs and change its `href`.
 
-## 3D scenes
+## The world (3D)
 
-`assets/scene3d.js` is a minified bundle (Three.js, tree-shaken) that draws:
-
-- the home hero: a point cloud that flows between a torus knot, the "MA" monogram, a dotted sphere and a double helix (click it to morph, drag to rotate);
-- Brownian-motion trails in the Brownian Labs band;
-- a small point sculpture in each page header (`<div class="glyph" data-shape="...">`; shapes: landscape, sheets, lattice, helix, sphere, torus).
-
-Scenes pause when off-screen, respect "reduce motion", and fall back to `assets/img/hero_poster.webp` without WebGL.
-To remove a scene, delete its `data-scene` element. Cards tilt in 3D on hover (see `assets/site.js`).
+- **Home (`index.html`)**: `<section id="world">` is a scroll-driven journey drawn by `assets/world.js` (Three.js + bloom).
+  Stations: I Genesis (planet from noise) · II Research (flow-matching river) · III Brownian Labs (orbs and random walks) ·
+  IV Work (gallery tunnel, panels link to pages, thumbnails in `assets/img/g/`) · V Mathematics (golden-angle sunflower) · Dawn.
+  The text of each chapter is plain HTML inside `#world` (`.chapter` blocks with `data-from` / `data-to` scroll ranges), so you can edit wording directly.
+  The gallery list is the `data-gallery` JSON on `#world`.
+  Ambient sound is off by default (button bottom-right).
+- **Inner pages** open with a dark `.portal` header holding a glowing point sculpture (`assets/scene3d.js`, `data-shape`: landscape, sheets, lattice, helix, orbits, sphere, torus).
+- **Everywhere**: cursor ring, page-to-page fade (View Transitions), 3D tilt on cards.
+- Without WebGL or with "reduce motion" on, the home page shows the chapters as a normal dark page and portals show without animation.

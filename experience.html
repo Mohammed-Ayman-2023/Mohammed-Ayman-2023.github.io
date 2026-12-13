@@ -22,7 +22,7 @@
 <script src="assets/scene3d.js" defer></script>
 <script src="assets/site.js" defer></script>
 </head>
-<body>
+<body class="has-portal">
 
 <a href="#content" style="position:absolute;left:-9999px;top:0" onfocus="this.style.left='12px'" onblur="this.style.left='-9999px'">Skip to content</a>
 <header class="site-header">
@@ -37,15 +37,17 @@
 
 
 
-<main id="content" style="position: relative; max-width: 1120px; margin: 0 auto; padding: 64px 32px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: 48px">
-<div class="glyph" data-scene="glyph" data-shape="helix" aria-hidden="true"></div>
-
+<div class="portal"><div class="portal-in"><div class="glyph" data-scene="glyph" data-tone="dark" data-shape="helix" aria-hidden="true"></div>
 <section class="rise" style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
 <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8C2F2F">Industry experience</span>
 <h1 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 48px; line-height: 1.08">Building, founding and shipping</h1>
 <p style="margin: 0; font-size: 16.5px; color: #3A3D44">Internships in industrial software and scientific ML, two ventures, and research engineering. Research positions are on the <a href="research.html" class="ln">Research</a> page.</p>
 <p style="margin: 0; font-size: 14px; color: #6B6457">Upcoming: three incoming internships, to be announced.</p>
 </section>
+</div></div>
+<main id="content" style="max-width: 1120px; margin: 0 auto; padding: 64px 32px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: 48px">
+
+
 
 <div style="display: flex; flex-direction: column; border-left: 1px solid #ECE8DF; margin-left: 22px">
 

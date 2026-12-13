@@ -19,9 +19,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 
+<script src="assets/scene3d.js" defer></script>
 <script src="assets/site.js" defer></script>
 </head>
-<body>
+<body class="has-portal">
 
 <a href="#content" style="position:absolute;left:-9999px;top:0" onfocus="this.style.left='12px'" onblur="this.style.left='-9999px'">Skip to content</a>
 <header class="site-header">
@@ -36,8 +37,7 @@
 
 
 
-<main id="content" style="max-width: 1120px; margin: 0 auto; padding: 64px 32px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: 64px">
-
+<div class="portal"><div class="portal-in"><div class="glyph" data-scene="glyph" data-tone="dark" data-shape="orbits" aria-hidden="true"></div>
 <section class="rise" style="display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: flex-end">
 <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8C2F2F">Mentoring services</span>
@@ -55,6 +55,10 @@
 <span style="font-size: 13px; color: #6B6457">Cohort 2 started August 19, 2026.</span>
 </div>
 </section>
+</div></div>
+<main id="content" style="max-width: 1120px; margin: 0 auto; padding: 64px 32px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: 64px">
+
+
 
 <section style="display: flex; flex-direction: column; gap: 22px">
 <h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 32px">How I can help</h2>

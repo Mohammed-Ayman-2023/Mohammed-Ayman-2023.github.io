@@ -22,7 +22,7 @@
 <script src="assets/scene3d.js" defer></script>
 <script src="assets/site.js" defer></script>
 </head>
-<body>
+<body class="has-portal">
 
 <a href="#content" style="position:absolute;left:-9999px;top:0" onfocus="this.style.left='12px'" onblur="this.style.left='-9999px'">Skip to content</a>
 <header class="site-header">
@@ -37,14 +37,16 @@
 
 
 
-<main id="content" style="position: relative; max-width: 1120px; margin: 0 auto; padding: 64px 32px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px">
-<div class="glyph" data-scene="glyph" data-shape="lattice" aria-hidden="true"></div>
-
+<div class="portal"><div class="portal-in"><div class="glyph" data-scene="glyph" data-tone="dark" data-shape="lattice" aria-hidden="true"></div>
 <section class="rise" style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
 <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8C2F2F">Software projects</span>
 <h1 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 48px; line-height: 1.08">Things I have built</h1>
 <p style="margin: 0; font-size: 16.5px; color: #3A3D44">Research code, competition entries, systems and course projects — from NASA flight data to brain–computer interfaces.</p>
 </section>
+</div></div>
+<main id="content" style="max-width: 1120px; margin: 0 auto; padding: 64px 32px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px">
+
+
 
 <div style="display: flex; flex-wrap: wrap; gap: 8px" data-filter-group="#project-grid" role="group" aria-label="Filter projects"><button type="button" data-filter="all" aria-pressed="true" class="on" style="font-family:Inter,sans-serif;font-size:13.5px;font-weight:500;padding:8px 16px;border-radius:999px;border:1px solid #DDD8CD;cursor:pointer;background:#fff;color:#1A1C20">All</button><button type="button" data-filter="research" aria-pressed="false" class="" style="font-family:Inter,sans-serif;font-size:13.5px;font-weight:500;padding:8px 16px;border-radius:999px;border:1px solid #DDD8CD;cursor:pointer;background:#fff;color:#1A1C20">Research</button><button type="button" data-filter="comp" aria-pressed="false" class="" style="font-family:Inter,sans-serif;font-size:13.5px;font-weight:500;padding:8px 16px;border-radius:999px;border:1px solid #DDD8CD;cursor:pointer;background:#fff;color:#1A1C20">Competitions</button><button type="button" data-filter="software" aria-pressed="false" class="" style="font-family:Inter,sans-serif;font-size:13.5px;font-weight:500;padding:8px 16px;border-radius:999px;border:1px solid #DDD8CD;cursor:pointer;background:#fff;color:#1A1C20">Software &amp; systems</button><button type="button" data-filter="math" aria-pressed="false" class="" style="font-family:Inter,sans-serif;font-size:13.5px;font-weight:500;padding:8px 16px;border-radius:999px;border:1px solid #DDD8CD;cursor:pointer;background:#fff;color:#1A1C20">Mathematics</button><button type="button" data-filter="course" aria-pressed="false" class="" style="font-family:Inter,sans-serif;font-size:13.5px;font-weight:500;padding:8px 16px;border-radius:999px;border:1px solid #DDD8CD;cursor:pointer;background:#fff;color:#1A1C20">Course projects</button></div>
 

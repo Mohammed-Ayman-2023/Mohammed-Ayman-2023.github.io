@@ -22,7 +22,7 @@
 <script src="assets/scene3d.js" defer></script>
 <script src="assets/site.js" defer></script>
 </head>
-<body>
+<body class="has-portal">
 
 <a href="#content" style="position:absolute;left:-9999px;top:0" onfocus="this.style.left='12px'" onblur="this.style.left='-9999px'">Skip to content</a>
 <header class="site-header">
@@ -37,15 +37,17 @@
 
 
 
-<main id="content" style="position: relative; max-width: 1120px; margin: 0 auto; padding: 64px 32px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: 56px">
-<div class="glyph" data-scene="glyph" data-shape="landscape" aria-hidden="true"></div>
-
+<div class="portal"><div class="portal-in"><div class="glyph" data-scene="glyph" data-tone="dark" data-shape="landscape" aria-hidden="true"></div>
 <section class="rise" style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
 <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8C2F2F">Research experience</span>
 <h1 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 48px; line-height: 1.08">From number theory to generative models</h1>
 <p style="margin: 0; font-size: 16.5px; color: #3A3D44">My current work centres on diffusion and flow-matching models and on efficient LLM inference. Earlier research took me through astronomy, number theory, medical imaging and scientific machine learning.</p>
 <p style="margin: 0; font-size: 14px; color: #6B6457">Upcoming: incoming research experiences and collaborations in South Korea and Taiwan.</p>
 </section>
+</div></div>
+<main id="content" style="max-width: 1120px; margin: 0 auto; padding: 64px 32px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: 56px">
+
+
 
 <article class="entry rv" style="display: flex; flex-wrap: wrap; gap: 32px; padding-top: 40px; border-top: 1px solid #ECE8DF">
 <div class="fig" style="flex: 1 1 380px; max-width: 440px; border-radius: 12px; overflow: hidden; align-self: flex-start"><img src="assets/img/llm_serving.webp" alt="Requests routed by a policy to inference servers, with a latency distribution whose tail is highlighted" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover"></div>

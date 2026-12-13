@@ -19,11 +19,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 
-<script src="assets/scene3d.js" defer></script>
+<script src="assets/world.js" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Mohammed Ayman", "alternateName": "MoAyman", "url": "https://mohammed-ayman-2023.github.io/", "image": "https://mohammed-ayman-2023.github.io/assets/img/portrait.webp", "jobTitle": "Researcher", "affiliation": [{"@type": "Organization", "name": "Zewail City of Science and Technology"}, {"@type": "Organization", "name": "Brownian Labs"}], "sameAs": ["https://www.linkedin.com/in/mohammed-ayman-8a1772228", "https://github.com/Mohammed-Ayman-2023"]}</script>
 <script src="assets/site.js" defer></script>
 </head>
-<body>
+<body class="home">
 
 <a href="#content" style="position:absolute;left:-9999px;top:0" onfocus="this.style.left='12px'" onblur="this.style.left='-9999px'">Skip to content</a>
 <header class="site-header">
@@ -38,52 +38,74 @@
 
 
 
+<section id="world" aria-label="Introduction" data-gallery='[{&quot;title&quot;: &quot;The coupling a network can follow&quot;, &quot;img&quot;: &quot;assets/img/g/flow_matching.webp&quot;, &quot;url&quot;: &quot;publications.html&quot;}, {&quot;title&quot;: &quot;LLM-inference serving · Dartmouth&quot;, &quot;img&quot;: &quot;assets/img/g/llm_serving.webp&quot;, &quot;url&quot;: &quot;research.html&quot;}, {&quot;title&quot;: &quot;Diffusion &amp; generative models&quot;, &quot;img&quot;: &quot;assets/img/g/diffusion.webp&quot;, &quot;url&quot;: &quot;research.html&quot;}, {&quot;title&quot;: &quot;CNN–diffusion super-resolution for CFD&quot;, &quot;img&quot;: &quot;assets/img/g/cfd_sr.webp&quot;, &quot;url&quot;: &quot;research.html&quot;}, {&quot;title&quot;: &quot;Adaptive compute for LLMs&quot;, &quot;img&quot;: &quot;assets/img/g/adaptive_compute.webp&quot;, &quot;url&quot;: &quot;research.html&quot;}, {&quot;title&quot;: &quot;Flame in Freefall · NASA Space Apps&quot;, &quot;img&quot;: &quot;assets/img/g/flame.webp&quot;, &quot;url&quot;: &quot;projects.html&quot;}, {&quot;title&quot;: &quot;Multi-agent RL for power systems&quot;, &quot;img&quot;: &quot;assets/img/g/marl_grid.webp&quot;, &quot;url&quot;: &quot;projects.html&quot;}, {&quot;title&quot;: &quot;EEG-based speech production&quot;, &quot;img&quot;: &quot;assets/img/g/eeg.webp&quot;, &quot;url&quot;: &quot;projects.html&quot;}, {&quot;title&quot;: &quot;NeuroCardioTwin&quot;, &quot;img&quot;: &quot;assets/img/g/neurocardio.webp&quot;, &quot;url&quot;: &quot;projects.html&quot;}, {&quot;title&quot;: &quot;Liver &amp; vessel segmentation&quot;, &quot;img&quot;: &quot;assets/img/g/liver_seg.webp&quot;, &quot;url&quot;: &quot;publications.html&quot;}, {&quot;title&quot;: &quot;Energy-efficient large ML models&quot;, &quot;img&quot;: &quot;assets/img/g/quantization.webp&quot;, &quot;url&quot;: &quot;publications.html&quot;}, {&quot;title&quot;: &quot;Zewail City Computer Vision Group&quot;, &quot;img&quot;: &quot;assets/img/g/vision.webp&quot;, &quot;url&quot;: &quot;research.html&quot;}, {&quot;title&quot;: &quot;Knot theory &amp; DNA topology&quot;, &quot;img&quot;: &quot;assets/img/g/knot.webp&quot;, &quot;url&quot;: &quot;projects.html&quot;}, {&quot;title&quot;: &quot;Astronomy · JWST&quot;, &quot;img&quot;: &quot;assets/img/g/jwst.webp&quot;, &quot;url&quot;: &quot;research.html&quot;}, {&quot;title&quot;: &quot;Langlands program · MIT&quot;, &quot;img&quot;: &quot;assets/img/g/langlands.webp&quot;, &quot;url&quot;: &quot;research.html&quot;}, {&quot;title&quot;: &quot;The Lossless Gene&quot;, &quot;img&quot;: &quot;assets/img/g/huffman.webp&quot;, &quot;url&quot;: &quot;publications.html&quot;}, {&quot;title&quot;: &quot;FinPact&quot;, &quot;img&quot;: &quot;assets/img/g/finpact.webp&quot;, &quot;url&quot;: &quot;projects.html&quot;}, {&quot;title&quot;: &quot;DataCo Global dashboard&quot;, &quot;img&quot;: &quot;assets/img/g/dataco.webp&quot;, &quot;url&quot;: &quot;projects.html&quot;}, {&quot;title&quot;: &quot;Transactra&quot;, &quot;img&quot;: &quot;assets/img/g/transactra.webp&quot;, &quot;url&quot;: &quot;projects.html&quot;}]'>
+<div class="world-stage">
+<div class="world-intro" aria-hidden="true"><span>MoAyman</span></div>
+
+<div class="chapter ch-hero" data-from="-0.2" data-to="0.075">
+<span class="eyebrow">Researcher · Generative models &amp; efficient inference</span>
+<h1>Mohammed Ayman</h1>
+<div class="who"><img src="assets/img/portrait.webp" alt="Portrait of Mohammed Ayman"><span class="tag">MoAyman</span><span>Zewail City · Giza, Egypt</span></div>
+<p>I study how machines learn to turn noise into structure: diffusion models, flow matching, and the systems that make large models cheaper to serve. Scroll to travel through my world.</p>
+<div class="btns"><a class="wbtn solid" href="research.html">Research</a><a class="wbtn" href="mailto:s-mohammed.elboghdadi@zewailcity.edu.eg">Email</a><a class="wbtn" href="https://github.com/Mohammed-Ayman-2023">GitHub</a><a class="wbtn" href="https://www.linkedin.com/in/mohammed-ayman-8a1772228">LinkedIn</a></div>
+</div>
+<div class="chapter ch-cue" data-from="-0.2" data-to="0.03" aria-hidden="true"><span>Scroll to enter</span><i></i></div>
+
+<div class="chapter ch-left glass" data-from="0.18" data-to="0.33">
+<span class="eyebrow">Chapter I · Research</span>
+<h2>From noise to structure.</h2>
+<p>Every particle in this river is born as Gaussian noise on the left and flows, along a learned velocity field, into a spiral on the right. That is flow matching, the heart of my research, next to diffusion models, computer vision and the inference engineering behind large language models.</p>
+<p class="small">With Dr. Alaa Selim at Dartmouth College I work on LLM-inference serving.</p>
+<div class="chips"><span>Diffusion models</span><span>Flow matching</span><span>Computer vision &amp; 3D</span><span>Inference engineering</span><span>Statistical learning theory</span></div>
+<a class="wlink" href="research.html">Enter Research →</a>
+</div>
+
+<div class="chapter ch-right glass" data-from="0.43" data-to="0.535">
+<span class="eyebrow lime">Chapter II · Brownian Labs</span>
+<h2>Machines that think, humans who dream.</h2>
+<p>In June 2024 I co-founded Brownian Labs, the first AI research collective in the MENA region, organized as a U.S.-based nonprofit. The four orbs are our mark; every trail is a random walk.</p>
+<div class="stats"><div><b>$40K</b><span>raised in donations</span></div><div><b>6</b><span>interdisciplinary projects</span></div><div><b>50+</b><span>researchers &amp; engineers</span></div></div>
+<a class="wlink" href="https://www.linkedin.com/company/brownian-labs">Brownian Labs on LinkedIn →</a>
+</div>
+
+<div class="chapter ch-bottom glass" data-from="0.585" data-to="0.7">
+<span class="eyebrow">Chapter III · Work</span>
+<h2>A gallery of things I've built and written.</h2>
+<p>Papers, research and projects float past you. Hover a panel to read it, click to open it.</p>
+<div class="btns"><a class="wbtn solid" href="projects.html">All projects</a><a class="wbtn" href="publications.html">Publications</a></div>
+</div>
+
+<div class="chapter ch-right glass" data-from="0.8" data-to="0.895">
+<span class="eyebrow gold">Chapter IV · Mathematics &amp; mentoring</span>
+<h2>137.5°, the golden angle.</h2>
+<p>Turn by the golden angle, step outward by √n, and a sunflower appears. I came up through competitive mathematics (2nd place at the Egyptian Mathematical Olympiad) and I love mentoring younger colleagues in mathematics, computer science and engineering.</p>
+<a class="wlink" href="mentoring.html">Mentoring &amp; recommendations →</a>
+</div>
+
+<div class="chapter ch-dawn" data-from="0.935" data-to="1.2">
+<span class="eyebrow">Dawn</span>
+<h2>Welcome to my world.</h2>
+<nav class="doors" aria-label="Explore">
+<a href="research.html"><b>Research</b><span>Generative models, inference, vision</span></a>
+<a href="publications.html"><b>Publications</b><span>Papers and preprints</span></a>
+<a href="projects.html"><b>Projects</b><span>Twelve builds, in detail</span></a>
+<a href="experience.html"><b>Experience</b><span>Labs, internships, roles</span></a>
+<a href="mentoring.html"><b>Mentoring</b><span>14 recommendations</span></a>
+<a href="blog.html"><b>Blog</b><span>Essays and notes</span></a>
+<a href="cv.html"><b>CV</b><span>Everything on one page</span></a>
+</nav>
+<span class="more">Keep scrolling for news, affiliations and collaborators ↓</span>
+</div>
+
+<div class="world-hud" aria-hidden="true"><span class="label">I · Genesis</span><span class="world-progress"><i></i></span></div>
+<button class="world-sound" type="button" aria-pressed="false" title="Ambient sound"><i></i><i></i><i></i><i></i><span>Sound</span></button>
+</div>
+</section>
 <main id="content" style="max-width: 1120px; margin: 0 auto; padding: 72px 32px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: 88px">
 
-<section class="rise hero3d" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 48px 56px; align-items: center">
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 18px">
-<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8C2F2F">Researcher · Generative models &amp; efficient inference</span>
-<div style="display: flex; flex-direction: column; gap: 12px">
-<h1 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 64px; line-height: 1; letter-spacing: -0.02em">Mohammed Ayman</h1>
-<span style="display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; color: #6B6457"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; padding: 4px 10px; border-radius: 6px; background: #1A1C20; color: #FFFFFF; letter-spacing: 0.02em">MoAyman</span>also known as MoAyman · Giza, Egypt</span>
-</div>
-<p style="margin: 0; font-size: 16.5px; color: #3A3D44">I am a Computer Science undergraduate at <a href="https://www.zewailcity.edu.eg" class="ln">Zewail City of Science and Technology</a>, concentrating in Data Science &amp; AI with a double minor in Communications Engineering and Software Systems Engineering. My research is on generative modeling — diffusion models and flow matching — and on the systems that make large models cheaper to serve.</p>
-<p style="margin: 0; font-size: 16.5px; color: #3A3D44">I collaborate with Dr. Alaa Selim at <a href="https://www.dartmouth.edu" class="ln">Dartmouth College</a> on LLM-inference serving, and I co-founded <a href="https://www.linkedin.com/company/brownian-labs" class="ln">Brownian Labs</a>, a U.S.-registered nonprofit AI research collective for the MENA region. Before machine learning I came up through competitive mathematics.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
-<span style="font-size: 13px; padding: 5px 12px; border-radius: 999px; background: #F5EDEC; color: #6E2424">Diffusion Models</span>
-<span style="font-size: 13px; padding: 5px 12px; border-radius: 999px; background: #F5EDEC; color: #6E2424">Flow Matching</span>
-<span style="font-size: 13px; padding: 5px 12px; border-radius: 999px; background: #F5EDEC; color: #6E2424">Computer Vision &amp; 3D Vision</span>
-<span style="font-size: 13px; padding: 5px 12px; border-radius: 999px; background: #F5EDEC; color: #6E2424">Inference Engineering</span>
-<span style="font-size: 13px; padding: 5px 12px; border-radius: 999px; background: #F5EDEC; color: #6E2424">Statistical Learning Theory</span>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 10px; font-size: 14px; font-weight: 500">
-<a href="mailto:s-mohammed.elboghdadi@zewailcity.edu.eg" style="padding: 11px 18px; border-radius: 8px; background: #8C2F2F; color: #FFFFFF">Email</a>
 
 
-<a href="https://github.com/Mohammed-Ayman-2023" style="padding: 10px 18px; border-radius: 8px; border: 1px solid #DDD8CD; color: #1A1C20">GitHub</a>
-<a href="https://www.linkedin.com/in/mohammed-ayman-8a1772228" style="padding: 10px 18px; border-radius: 8px; border: 1px solid #DDD8CD; color: #1A1C20">LinkedIn</a>
-</div>
-</div>
-<div class="stage" style="position: relative; min-width: 0; aspect-ratio: 1 / 1; max-width: 540px; width: 100%; justify-self: center">
-<div id="hero3d" class="scene" data-scene="hero" style="position: absolute; inset: 0; border-radius: 24px; overflow: hidden; background: radial-gradient(120% 90% at 60% 35%, #FFFFFF 0%, #F7F4EE 62%, #EFEAE0 100%)"><img class="poster" src="assets/img/hero_poster.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></div>
-<figure class="pcard" style="position: absolute; left: -4%; bottom: -5%; width: 38%; margin: 0; padding: 8px 8px 10px; border-radius: 16px; background: #FFFFFF; box-shadow: 0 1px 0 rgba(26,28,32,.04), 0 24px 48px -12px rgba(26,28,32,.28), 0 8px 18px -8px rgba(26,28,32,.18); display: flex; flex-direction: column; gap: 8px">
-<img src="assets/img/portrait.webp" alt="Portrait of Mohammed Ayman" style="width: 100%; aspect-ratio: 4 / 5; border-radius: 10px; object-fit: cover; object-position: 50% 30%; display: block">
-<figcaption style="display: flex; justify-content: space-between; align-items: baseline; gap: 6px; padding: 0 4px; font-size: 12px; color: #6B6457"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; color: #1A1C20">@MoAyman</span><span>Zewail City</span></figcaption>
-</figure>
-<span class="scene-cap" style="position: absolute; right: 18px; top: 16px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11.5px; color: #8A8478; letter-spacing: 0.02em">x<sub>t</sub> = (1−t)·x<sub>0</sub> + t·x<sub>1</sub></span>
-</div>
-</section>
 
-<section class="card" style="display: flex; flex-wrap: wrap; border-radius: 16px; overflow: hidden; background: #000000; color: #FFFFFF; border: 1px solid #000000">
-<div class="fig" style="flex: 1 1 440px; overflow: hidden"><img src="assets/img/brownian_logo.webp" alt="Brownian Labs logo: four dots in white, blue and lime beside the wordmark, with the tagline Machines That Think, Humans Who Dream" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover"></div>
-<div class="band-text" style="position: relative; flex: 999 1 440px; min-width: 0; padding: 36px 40px; display: flex; flex-direction: column; justify-content: center; gap: 14px"><div class="band3d" data-scene="band" aria-hidden="true"></div>
-<span style="font-size: 12.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #C6F03A">Co-founder · since June 2024</span>
-<h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 34px; line-height: 1.15">Brownian Labs</h2>
-<p style="margin: 0; font-size: 15.5px; color: #D4D6DC">The first AI research collective in the MENA region, organized as a U.S.-based nonprofit. We secured $40,000 in donations, launched six interdisciplinary projects — from computational fluid dynamics and mechanistic interpretability to AI for power systems — and built a community of 50+ researchers and engineers.</p>
-<p style="margin: 0; font-family: Newsreader, Georgia, serif; font-style: italic; font-size: 19px; color: #FFFFFF">Machines That Think, Humans Who Dream.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 10px; font-size: 14px; font-weight: 500"><a href="experience.html" style="padding: 10px 18px; border-radius: 8px; background: #FFFFFF; color: #000000">More about my role</a><a href="https://www.linkedin.com/company/brownian-labs" style="padding: 9px 18px; border-radius: 8px; border: 1px solid #4A4D54; color: #FFFFFF">Brownian Labs on LinkedIn</a></div>
-</div>
-</section>
 
 <section style="display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px"><h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 32px">Affiliations</h2><span style="font-size: 13.5px; color: #6B6457">Institutions I have studied, researched or worked with</span></div>

@@ -22,7 +22,7 @@
 <script src="assets/scene3d.js" defer></script>
 <script src="assets/site.js" defer></script>
 </head>
-<body>
+<body class="has-portal">
 
 <a href="#content" style="position:absolute;left:-9999px;top:0" onfocus="this.style.left='12px'" onblur="this.style.left='-9999px'">Skip to content</a>
 <header class="site-header">
@@ -37,14 +37,16 @@
 
 
 
-<main id="content" style="position: relative; max-width: 1120px; margin: 0 auto; padding: 64px 32px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: 56px">
-<div class="glyph" data-scene="glyph" data-shape="sheets" aria-hidden="true"></div>
-
+<div class="portal"><div class="portal-in"><div class="glyph" data-scene="glyph" data-tone="dark" data-shape="sheets" aria-hidden="true"></div>
 <section class="rise" style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
 <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8C2F2F">Publications</span>
 <h1 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 48px; line-height: 1.08">Papers, preprints and work in progress</h1>
 <p style="margin: 0; font-size: 16.5px; color: #3A3D44">My name is in bold.</p>
 </section>
+</div></div>
+<main id="content" style="max-width: 1120px; margin: 0 auto; padding: 64px 32px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: 56px">
+
+
 
 <section style="display: flex; flex-direction: column; gap: 8px">
 <h2 style="margin: 0 0 8px; font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 30px">Conference &amp; workshop papers</h2>

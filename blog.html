@@ -22,7 +22,7 @@
 <script src="assets/scene3d.js" defer></script>
 <script src="assets/site.js" defer></script>
 </head>
-<body>
+<body class="has-portal">
 
 <a href="#content" style="position:absolute;left:-9999px;top:0" onfocus="this.style.left='12px'" onblur="this.style.left='-9999px'">Skip to content</a>
 <header class="site-header">
@@ -32,13 +32,15 @@
 <nav id="site-nav" class="site-nav" aria-label="Main"><a href="index.html" class="nv">Home</a><a href="research.html" class="nv">Research</a><a href="publications.html" class="nv">Publications</a><a href="projects.html" class="nv">Projects</a><a href="experience.html" class="nv">Experience</a><a href="mentoring.html" class="nv">Mentoring</a><a href="blog.html" class="nv active" aria-current="page">Blog</a><a href="cv.html" class="nv">CV</a></nav>
 </div>
 </header>
-<main id="content" style="position: relative; max-width: 1120px; margin: 0 auto; padding: 64px 32px 96px; display: flex; flex-direction: column; gap: 44px; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.6">
-<div class="glyph" data-scene="glyph" data-shape="sphere" aria-hidden="true"></div>
+<div class="portal"><div class="portal-in"><div class="glyph" data-scene="glyph" data-tone="dark" data-shape="sphere" aria-hidden="true"></div>
 <section class="rise" style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
 <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8C2F2F">Blog</span>
 <h1 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 48px; line-height: 1.08">Notes on research, AI and learning</h1>
 <p style="margin: 0; font-size: 16.5px; color: #3A3D44">Essays and updates on research careers, AI education, and the work at Brownian Labs. Most first appeared on <a href="https://www.linkedin.com/in/mohammed-ayman-8a1772228/recent-activity/all/" class="ln">LinkedIn</a>.</p>
 </section>
+</div></div>
+<main id="content" style="max-width: 1120px; margin: 0 auto; padding: 64px 32px 96px; display: flex; flex-direction: column; gap: 44px; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.6">
+
 <section data-hide-when-filtered style="display: flex; flex-direction: column; gap: 16px">
 <span style="font-size: 12.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B6457">Pinned essays</span>
 <div style="display: flex; flex-wrap: wrap; gap: 20px"><a href="blog/zewail.html" class="pin" style="flex: 1 1 300px; border: 1px solid #ECE8DF; border-radius: 14px; background: #FFFFFF; padding: 26px 26px 24px; display: flex; flex-direction: column; gap: 12px; color: #1A1C20">
