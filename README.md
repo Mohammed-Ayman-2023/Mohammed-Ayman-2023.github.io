@@ -1,6 +1,6 @@
 # mohammed-ayman-2023.github.io
 
-Personal academic website of **Mohammed Ayman Elboghdadi**. It is plain HTML, CSS and a little JavaScript, with no build step. It is served by GitHub Pages at **https://mohammed-ayman-2023.github.io**.
+Personal academic website of **Mohammed Ayman (MoAyman)**. It is plain HTML, CSS and a little JavaScript, with no build step. It is served by GitHub Pages at **https://mohammed-ayman-2023.github.io**.
 
 ## Editing
 
@@ -31,3 +31,14 @@ Buttons whose links weren't known yet are left out for now. Add them when you ha
 - **Talks**: the two YouTube links in "Talks & presentations" on `cv.html`.
 
 To add a button, copy an existing one next to where it belongs and change its `href`.
+
+## 3D scenes
+
+`assets/scene3d.js` is a minified bundle (Three.js, tree-shaken) that draws:
+
+- the home hero: a point cloud that flows between a torus knot, the "MA" monogram, a dotted sphere and a double helix (click it to morph, drag to rotate);
+- Brownian-motion trails in the Brownian Labs band;
+- a small point sculpture in each page header (`<div class="glyph" data-shape="...">`; shapes: landscape, sheets, lattice, helix, sphere, torus).
+
+Scenes pause when off-screen, respect "reduce motion", and fall back to `assets/img/hero_poster.webp` without WebGL.
+To remove a scene, delete its `data-scene` element. Cards tilt in 3D on hover (see `assets/site.js`).

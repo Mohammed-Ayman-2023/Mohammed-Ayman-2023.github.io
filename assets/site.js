@@ -36,6 +36,19 @@
     b.addEventListener('click',function(){var t=d.getElementById(b.getAttribute('data-copy'));if(!t||!navigator.clipboard)return;
       navigator.clipboard.writeText(t.innerText).then(function(){var o=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=o;},1400);});});
   });
+  // 3D tilt on cards and figures (fine pointers only)
+  if(window.matchMedia&&matchMedia('(pointer: fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    d.querySelectorAll('.card, .pin, .tile, .rec, .entry > .fig, .post-card').forEach(function(el){
+      if(el.closest('.hero3d'))return;
+      el.classList.add('tilt');
+      if(getComputedStyle(el).position==='static')el.style.position='relative';
+      var g=d.createElement('span');g.className='glare';g.setAttribute('aria-hidden','true');el.appendChild(g);
+      var raf=0;
+      el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,m=Math.min(7,2600/Math.max(r.width,260));
+        cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){el.classList.add('tilting');el.style.transform='perspective(1000px) rotateX('+((0.5-y)*m).toFixed(2)+'deg) rotateY('+((x-0.5)*m).toFixed(2)+'deg) translateZ(0) translateY(-3px)';el.style.setProperty('--gx',(x*100)+'%');el.style.setProperty('--gy',(y*100)+'%');});});
+      el.addEventListener('pointerleave',function(){cancelAnimationFrame(raf);el.classList.remove('tilting');el.style.transform='';});
+    });
+  }
   // year
   d.querySelectorAll('[data-year]').forEach(function(e){e.textContent=new Date().getFullYear();});
 })();
