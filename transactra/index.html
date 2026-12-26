@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transactra · The banking sandbox for financial teams</title>
+<meta name="description" content="Transactra gives bank training academies, compliance teams and fintech engineers their own working bank: onboarding, accounts, transfers, fraud alerts and cases, on a ledger the database keeps exact. Simulated money, real guarantees.">
+<meta property="og:title" content="Transactra · A real bank to practise on, without the real money">
+<meta property="og:description" content="A multi-organization banking sandbox for training, compliance practice and fintech testing. Open source, runs with one command.">
+<meta property="og:image" content="https://mohammed-ayman-2023.github.io/transactra/img/poster.webp">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#050706">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050706; --bg2:#0b0f0e; --panel:#0e1513; --line:#1b2623; --line2:#24332f;
+  --ink:#f2f5f4; --ink2:#b8c6c0; --ink3:#7d8c86;
+  --mint:#5df2b4; --mint2:#2fd08f; --green:#16a06c; --deep:#0a5a3d;
+  --amber:#ffc56b; --red:#ff8f87;
+  --r:18px; --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,video{display:block;max-width:100%;height:auto}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mint)}
+h1,h2,h3{margin:0;letter-spacing:-.025em;line-height:1.08}
+h2{font-size:clamp(32px,4.2vw,48px);font-weight:800}
+h3{font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.3}
+p{margin:0}
+.lead{color:var(--ink2);font-size:19px;max-width:680px}
+.sec{padding:110px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;flex-direction:column;gap:16px;margin-bottom:52px}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:50;background:rgba(5,7,6,.78);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:36px;height:36px;border-radius:10px;box-shadow:0 0 24px rgba(93,242,180,.25)}
+.brand b{display:block;font-size:17px;letter-spacing:-.01em}
+.brand small{display:block;font-size:9.5px;letter-spacing:.22em;color:var(--ink3);font-weight:600;margin-top:-2px}
+.links{display:flex;align-items:center;gap:28px;font-size:15px}
+.links a{text-decoration:none;color:var(--ink2)}
+.links a:hover{color:var(--ink)}
+.links a.btn-light,.links a.btn-light:hover{color:#04100b}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:999px;font-weight:650;font-size:15.5px;text-decoration:none;border:1px solid transparent;transition:transform .15s ease,background .15s ease,border-color .15s ease;cursor:pointer}
+.btn:hover{transform:translateY(-1px)}
+.btn-light{background:#fff;color:#04100b}
+.btn-ghost{border-color:var(--line2);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--mint2)}
+.btn-sm{padding:8px 16px;font-size:14px}
+.btn svg{width:17px;height:17px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:96px 0 40px}
+.hero:before{content:"";position:absolute;inset:-20% -10% auto 30%;height:900px;background:radial-gradient(closest-side,rgba(22,160,108,.38),rgba(10,90,61,.12) 60%,transparent);pointer-events:none}
+.hero:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 70% 20%,#000 10%,transparent 65%);-webkit-mask-image:radial-gradient(ellipse at 70% 20%,#000 10%,transparent 65%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{font-size:clamp(46px,7.4vw,92px);font-weight:900;letter-spacing:-.045em;line-height:.98;max-width:980px}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--mint),var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{margin-top:28px;font-size:20.5px;max-width:720px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.fine{margin-top:18px;font-size:14px;color:var(--ink3)}
+.shot{margin-top:72px;border-radius:16px;border:1px solid var(--line2);background:var(--panel);box-shadow:0 40px 120px -30px rgba(22,160,108,.35),0 0 0 1px rgba(255,255,255,.02) inset;overflow:hidden}
+.chrome{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:#0a0f0d}
+.chrome i{width:11px;height:11px;border-radius:50%;background:#28332f}
+.chrome span{margin-left:14px;font-size:12.5px;color:var(--ink3);background:#111916;border:1px solid var(--line);border-radius:8px;padding:4px 14px}
+
+/* stats strip */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:64px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.stats div{padding:26px 24px;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font-size:30px;font-weight:800;letter-spacing:-.03em}
+.stats span{font-size:14px;color:var(--ink3)}
+
+/* video */
+.video{border-radius:var(--r);overflow:hidden;border:1px solid var(--line2);background:#000;box-shadow:0 30px 90px -40px rgba(93,242,180,.35)}
+.video video{width:100%;aspect-ratio:16/9;background:#000}
+
+/* use cases */
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:30px;display:flex;flex-direction:column;gap:12px;transition:border-color .2s ease}
+.card:hover{border-color:var(--line2)}
+.card p{color:var(--ink2);font-size:15.5px}
+.ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(93,242,180,.09);border:1px solid rgba(93,242,180,.22);color:var(--mint)}
+.ic svg{width:22px;height:22px}
+.who{font-size:12.5px;color:var(--mint);font-weight:600;letter-spacing:.04em}
+.card ul{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.card li{position:relative;padding-left:22px;color:var(--ink2);font-size:15px}
+.card li:before{content:"";position:absolute;left:2px;top:9px;width:8px;height:8px;border-radius:2px;background:var(--green)}
+
+/* guarantees */
+.guar{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.guar div{padding:28px 30px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.guar div:nth-child(odd){border-right:1px solid var(--line)}
+.guar div:nth-last-child(-n+2){border-bottom:0}
+.guar b{font-size:17.5px}
+.guar span{color:var(--ink3);font-size:15px}
+.tick{color:var(--mint);margin-right:8px}
+
+/* tour */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tab{background:transparent;border:1px solid var(--line2);color:var(--ink2);border-radius:999px;padding:9px 16px;font:600 14px Inter,sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);color:#04100b;border-color:var(--ink)}
+.tour{display:grid;grid-template-columns:1.65fr 1fr;gap:28px;align-items:center}
+.tour .shot{margin:0}
+.tour-copy{display:flex;flex-direction:column;gap:14px}
+.tour-copy h3{font-size:28px;letter-spacing:-.02em}
+.tour-copy p{color:var(--ink2)}
+.role{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:rgba(93,242,180,.1);color:var(--mint);border:1px solid rgba(93,242,180,.25)}
+
+/* how */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+.step{border:1px solid var(--line);border-radius:var(--r);padding:26px;background:var(--bg2);position:relative}
+.step:before{counter-increment:s;content:"0" counter(s);font:500 13px "JetBrains Mono",monospace;color:var(--mint)}
+.step h3{margin:10px 0 8px}
+.step p{color:var(--ink3);font-size:15px}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.stack span{font-size:13.5px;border:1px solid var(--line2);color:var(--ink2);border-radius:8px;padding:6px 12px}
+
+/* run */
+.run{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:start}
+pre{margin:0;background:#070b09;border:1px solid var(--line2);border-radius:14px;padding:22px 24px;overflow:auto;font:14px/1.75 "JetBrains Mono",monospace;color:#d6e2dd}
+pre .c{color:#5f716a}
+pre .p{color:var(--mint);user-select:none}
+.code{position:relative}
+.code pre{padding-top:50px}
+.copy{position:absolute;top:12px;right:12px;background:#121a17;border:1px solid var(--line2);color:var(--ink2);border-radius:8px;padding:6px 11px;font:600 12.5px Inter,sans-serif;cursor:pointer}
+.copy:hover{color:var(--ink)}
+.urls{margin-top:16px;display:flex;flex-direction:column;gap:8px;font-size:14.5px;color:var(--ink3)}
+.urls code{color:var(--ink2);font-family:"JetBrains Mono",monospace;font-size:13.5px}
+
+/* final */
+.final{text-align:center;padding:120px 0;border-top:1px solid var(--line);position:relative;overflow:hidden}
+.final:before{content:"";position:absolute;left:50%;top:40%;width:900px;height:500px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(22,160,108,.28),transparent);pointer-events:none}
+.final .wrap{position:relative}
+.final h2{font-size:clamp(36px,5vw,60px)}
+.final .lead{margin:20px auto 0}
+.final .cta{justify-content:center}
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--ink3);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer a{color:var(--ink2);text-decoration:none}
+footer a:hover{color:var(--ink)}
+.note{font-size:13.5px;color:var(--ink3);margin-top:14px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:980px){
+  .g3,.flow{grid-template-columns:1fr 1fr}
+  .tour,.run{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats div:nth-child(2){border-right:0}
+  .stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .links a:not(.btn){display:none}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .g2,.g3,.flow,.guar{grid-template-columns:minmax(0,1fr)}
+  .stats b{font-size:21px}
+  .stats div{padding:20px 18px}
+  .guar div{border-right:0!important;border-bottom:1px solid var(--line)!important}
+  .guar div:last-child{border-bottom:0!important}
+  .sec{padding:80px 0}
+  .hero{padding-top:64px}
+  .chrome span{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Transactra home">
+      <img src="favicon.svg" alt="">
+      <span><b>Transactra</b><small>BANKING SANDBOX</small></span>
+    </a>
+    <div class="links">
+      <a href="#use-cases">Who it's for</a>
+      <a href="#tour">Product tour</a>
+      <a href="#how">How it works</a>
+      <a href="#run">Run it</a>
+      <a class="btn btn-light btn-sm" href="https://github.com/Mohammed-Ayman-2023/Transactra">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Banking sandbox for financial teams</p>
+    <h1 style="margin-top:20px">A real bank to practise on. <em>Without the real money.</em></h1>
+    <p class="lead">Transactra gives bank academies, compliance teams and fintech engineers their own working bank: customer onboarding, accounts, transfers, fraud alerts and investigation cases, on a ledger the database itself keeps exact.</p>
+    <div class="cta">
+      <a class="btn btn-light" href="#demo">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11.24-6.86a1 1 0 0 0 0-1.72L9.5 4.28A1 1 0 0 0 8 5.14Z"/></svg>
+        Watch the 1-minute demo
+      </a>
+      <a class="btn btn-ghost" href="#run">Run it in one command →</a>
+    </div>
+    <p class="fine">Open source · Self-hosted with Docker · Simulated money only</p>
+
+    <div class="shot rv">
+      <div class="chrome"><i></i><i></i><i></i><span>transactra · platform home</span></div>
+      <img src="img/home.webp" width="1440" height="900" alt="Transactra home page: 'A real bank to practise on. Without the real money.' with a transfer card, a fan-in alert and a passed reconciliation" fetchpriority="high">
+    </div>
+
+    <div class="stats rv">
+      <div><b>4 roles</b><span>Customer, operations, compliance, admin</span></div>
+      <div><b>5 fraud rules</b><span>Tunable thresholds and windows</span></div>
+      <div><b>1 database</b><span>per organization, with its own login</span></div>
+      <div><b>0 exceptions</b><span>Balances reconcile to the ledger</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="sec" id="demo">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">See it in a minute</p>
+      <h2>From sign-up to a fraud case in 60 seconds.</h2>
+    </div>
+    <div class="video rv">
+      <video controls preload="metadata" playsinline poster="img/poster.webp">
+        <source src="transactra-demo.mp4" type="video/mp4">
+        Your browser can't play this video. <a href="transactra-demo.mp4">Download it</a>.
+      </video>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="use-cases">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Who it's for</p>
+      <h2>Built for the people who keep money moving safely.</h2>
+      <p class="lead">Real banking systems are too risky to practise on, and slide decks and mocks don't behave like a bank. Transactra sits in between: a bank that acts real, holds no real money, and resets when you're done.</p>
+    </div>
+    <div class="grid g2">
+      <article class="card rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></div>
+        <p class="who">Bank training academies</p>
+        <h3>Onboard new staff on a bank that answers back.</h3>
+        <ul>
+          <li>Trainees review KYC applications, screen names against a watchlist and open accounts.</li>
+          <li>A ready-made dataset: 40 customers, 291 transfers, 30 alerts and 8 cases.</li>
+          <li>Reset the whole sandbox for the next cohort in one click.</li>
+        </ul>
+      </article>
+      <article class="card rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <p class="who">Compliance &amp; AML teams</p>
+        <h3>Practise investigations before they're real.</h3>
+        <ul>
+          <li>Rules for large transfers, velocity, fan-in, new-account spikes and round amounts.</li>
+          <li>Work alerts into cases, add notes and freeze linked accounts.</li>
+          <li>Every action lands in an append-only audit trail.</li>
+        </ul>
+      </article>
+      <article class="card rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg></div>
+        <p class="who">Fintech &amp; payments engineering</p>
+        <h3>Test flows against a ledger that refuses bad data.</h3>
+        <ul>
+          <li>Idempotency keys: retrying a request never pays twice.</li>
+          <li>Row locks in a fixed order: concurrent requests never overspend.</li>
+          <li>Per-tier limits, account statuses and failures that behave like production.</li>
+        </ul>
+      </article>
+      <article class="card rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <p class="who">Finance, audit &amp; risk</p>
+        <h3>Prove the books balance, then show your work.</h3>
+        <ul>
+          <li>Double-entry posting: every transfer is one debit and one equal credit.</li>
+          <li>Reconciliation compares every balance with the ledger.</li>
+          <li>Reports with CSV export and a searchable audit log.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="guarantees">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Trust by design</p>
+      <h2>The money is simulated.<br>The guarantees are real.</h2>
+      <p class="lead">The rules that matter live in the database (constraints, triggers and stored procedures), so no screen and no bug in the web layer can bend them.</p>
+    </div>
+    <div class="guar rv">
+      <div><b><span class="tick">✓</span>All or nothing</b><span>Each transfer runs as one database transaction inside a stored procedure.</span></div>
+      <div><b><span class="tick">✓</span>Money is never created or lost</b><span>Every completed transfer posts exactly one debit and one equal credit.</span></div>
+      <div><b><span class="tick">✓</span>No double payments</b><span>An idempotency key per user plus a SHA-256 hash of the request.</span></div>
+      <div><b><span class="tick">✓</span>No overspending under load</b><span>Both accounts are row-locked in a fixed order, so concurrent requests queue safely.</span></div>
+      <div><b><span class="tick">✓</span>History can't be rewritten</b><span>Ledger, audit log and case notes are append-only, enforced by triggers.</span></div>
+      <div><b><span class="tick">✓</span>Organizations can't see each other</b><span>A separate database and a separate least-privilege login per organization.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="tour">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Product tour</p>
+      <h2>One bank, four roles.</h2>
+    </div>
+    <div class="tabs rv" role="tablist" aria-label="Product screens" id="tabs"></div>
+    <div class="tour rv">
+      <div class="shot">
+        <div class="chrome"><i></i><i></i><i></i><span id="tour-url">your-bank.transactra</span></div>
+        <img id="tour-img" src="img/practice-as.webp" width="1440" height="900" alt="">
+      </div>
+      <div class="tour-copy" aria-live="polite">
+        <span class="role" id="tour-role"></span>
+        <h3 id="tour-title"></h3>
+        <p id="tour-text"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">How it works</p>
+      <h2>A working bank per organization, in seconds.</h2>
+    </div>
+    <div class="flow">
+      <div class="step rv"><h3>Sign up</h3><p>A team picks a name, a currency and a brand colour, and gets its own address.</p></div>
+      <div class="step rv"><h3>Provision</h3><p>Transactra creates a private database and login, applies the schema and adds the owner.</p></div>
+      <div class="step rv"><h3>Practise</h3><p>Load the training dataset, invite colleagues, and step into any role with “Practice as”.</p></div>
+      <div class="step rv"><h3>Reset</h3><p>Wipe and rebuild the workspace for the next cohort or the next test run.</p></div>
+    </div>
+    <div class="stack rv">
+      <span>ASP.NET Core 8 MVC</span><span>MySQL 8</span><span>Stored procedures &amp; triggers</span><span>Versioned migrations</span><span>Docker &amp; Compose</span><span>GitHub Actions CI</span><span>Health checks</span><span>Strict CSP</span><span>Rate limiting</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="run">
+  <div class="wrap run">
+    <div class="sec-head rv" style="margin:0">
+      <p class="eyebrow">Run it yourself</p>
+      <h2>Your own instance in one command.</h2>
+      <p class="lead">Transactra is self-hosted. Clone it, set three secrets and start it with Docker. Every organization you create gets its own isolated bank.</p>
+      <p class="note">Needs Docker. Without Docker: MySQL 8.0.19+ and the .NET 8 SDK (see the README).</p>
+    </div>
+    <div class="rv">
+      <div class="code">
+        <button class="copy" type="button" id="copy">Copy</button>
+<pre id="cmd"><span class="p">$ </span>git clone https://github.com/Mohammed-Ayman-2023/Transactra.git
+<span class="p">$ </span>cd Transactra
+<span class="p">$ </span>cp .env.example .env   <span class="c"># set the passwords and secret</span>
+<span class="p">$ </span>docker compose up -d --build</pre>
+      </div>
+      <div class="urls">
+        <div><code>localhost:8080</code> · create an organization</div>
+        <div><code>demo.localhost:8080/Training</code> · try the demo as any persona</div>
+        <div><code>localhost:8080/platform</code> · operator console</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 class="rv">Train, test and investigate<br>on a bank that can't lose money.</h2>
+    <p class="lead rv">Questions, ideas or a team that wants to pilot it? I'd love to hear how you'd use it.</p>
+    <div class="cta rv">
+      <a class="btn btn-light" href="https://github.com/Mohammed-Ayman-2023/Transactra">View the code on GitHub</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/mohammed-ayman-8a1772228">Talk to me on LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Transactra · built by <a href="https://mohammed-ayman-2023.github.io/">Mohammed Ayman</a>, with Youssef Mohamed and Ammar Khaled.</span>
+    <span>Simulated money only. Not a bank. · <a href="https://github.com/Mohammed-Ayman-2023/Transactra">GitHub</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var screens=[
+    {k:"practice-as",tab:"Practice as",role:"Trainer",url:"academy.transactra / training",title:"Step into any role in one click.",text:"Load the training dataset and become a customer, an operations officer or a compliance analyst. Every switch is audited, and you can return to your own account at any time."},
+    {k:"send-money",tab:"Send money",role:"Customer",url:"academy.transactra / transfers / new",title:"Review, confirm, receipt.",text:"Customers move money between accounts with tier limits enforced. The transfer posts atomically, exactly once, even if the button is pressed twice."},
+    {k:"review-queue",tab:"KYC review",role:"Operations",url:"academy.transactra / applications",title:"Onboard customers properly.",text:"Applications arrive in a review queue, screened against a mock sanctions watchlist. Officers approve or reject, then set the risk level and KYC tier."},
+    {k:"alerts",tab:"Fraud alerts",role:"Compliance",url:"academy.transactra / alerts",title:"Alerts the moment money moves.",text:"Five rules (large transfer, velocity, fan-in, new-account spike, round amounts) raise alerts as transfers post, highest severity first. Thresholds are tunable per organization."},
+    {k:"cases",tab:"Cases",role:"Compliance",url:"academy.transactra / cases",title:"Turn alerts into investigations.",text:"Group alerts into cases, write notes, freeze linked accounts and close with an outcome. Case history is append-only."},
+    {k:"reconciliation",tab:"Reconciliation",role:"Administrator",url:"academy.transactra / reconciliation",title:"Prove the books balance.",text:"Compare every account balance with the sum of its ledger entries. On a healthy bank that's zero exceptions, every time."},
+    {k:"dashboard",tab:"Dashboard",role:"Administrator",url:"academy.transactra / dashboard",title:"The whole bank at a glance.",text:"30-day activity, onboarding, open alerts and cases, with reports and CSV export one click away."},
+    {k:"organization-settings",tab:"Branding",role:"Administrator",url:"academy.transactra / organization",title:"Make it your bank.",text:"Set your organization's name, brand colour and currency (EGP, USD, EUR, GBP, SAR, AED and more), then invite colleagues by email."},
+    {k:"platform-console",tab:"Operator console",role:"Operator",url:"transactra / platform",title:"Run many banks from one console.",text:"Every organization with its usage, schema version and events. Suspend, reactivate, migrate, change plan or delete."}
+  ];
+  var tabs=document.getElementById('tabs'),img=document.getElementById('tour-img');
+  function show(i){
+    var s=screens[i];
+    img.src='img/'+s.k+'.webp'; img.alt=s.tab+' screen';
+    document.getElementById('tour-role').textContent=s.role;
+    document.getElementById('tour-title').textContent=s.title;
+    document.getElementById('tour-text').textContent=s.text;
+    document.getElementById('tour-url').textContent=s.url;
+    [].forEach.call(tabs.children,function(b,j){b.setAttribute('aria-selected',j===i?'true':'false');b.tabIndex=j===i?0:-1;});
+  }
+  screens.forEach(function(s,i){
+    var b=document.createElement('button');b.className='tab';b.type='button';b.setAttribute('role','tab');b.textContent=s.tab;
+    b.addEventListener('click',function(){show(i);});
+    b.addEventListener('keydown',function(e){var n=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(n){var j=(i+n+screens.length)%screens.length;show(j);tabs.children[j].focus();}});
+    tabs.appendChild(b);
+    var pre=new Image();pre.src='img/'+s.k+'.webp';
+  });
+  show(0);
+
+  var copy=document.getElementById('copy');
+  copy.addEventListener('click',function(){
+    var t='git clone https://github.com/Mohammed-Ayman-2023/Transactra.git\ncd Transactra\ncp .env.example .env\ndocker compose up -d --build';
+    var done=function(){copy.textContent='Copied';setTimeout(function(){copy.textContent='Copy';},1600);};
+    if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){});}
+  });
+
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+    els.forEach(function(el){io.observe(el);});
+  } else { els.forEach(function(el){el.classList.add('in');}); }
+})();
+</script>
+</body>
+</html>
